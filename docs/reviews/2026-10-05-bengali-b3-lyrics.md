@@ -17,6 +17,13 @@
 > 0.016324 → 0.015461 and 0.024400 → 0.023068). B1 and lexicon did not change.
 > These are measured against the same unreviewed drafts. See the
 > [vowel-conjunct record](2026-10-21-bengali-vowel-conjuncts.md).
+>
+> **Regenerated 2026-11-30 (spelling conventions, T-0128).** ছ is now `ch` by
+> default, and the drafts write `chh`, so agreement fell: all-lines exact B1
+> 47 → 46, model 58 → 52, lexicon 40 → 40 and model + lexicon 52 → 47 of 82
+> (macro line CER model 0.015461 → 0.018427, model + lexicon 0.023068 →
+> 0.026034). This measures the convention change against unreviewed drafts, not
+> quality. See the [conventions record](2026-11-30-bengali-conventions.md).
 
 The lyrics measurement path now runs end to end against 82 lines from the first
 four songs in Tagore's 1913 *Gitanjali*, with committed source captures and six

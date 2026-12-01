@@ -131,7 +131,7 @@ test-integration: ## Run integration tests (full Dakshina + Aksharantar datasets
 	@$(GOTEST) ./benchmark/... -v -run "TestBenchmarkDakshinaHindi|TestBenchmarkAksharantarHindi"
 	@echo "✓ Integration tests complete"
 
-test-bengali-profiles: ## Assert shipped Bengali profiles on train selection, held-out Dakshina and BanglaTLit (vowel-conjunct record)
+test-bengali-profiles: ## Assert shipped Bengali profiles before/after the T-0128 conventions on Dakshina and BanglaTLit (conventions record)
 	@python3 -m unittest discover -s tools -p 'bengali_profiles_test.py'
 
 test-bengali-lyrics: ## Verify provisional lyrics provenance, scoring and line boundaries

@@ -1,13 +1,15 @@
 """Held-out and external guards for the shipped Bengali profiles.
 
-Recomputes the vowel-conjunct record (docs/reviews/2026-10-21-bengali-vowel-conjuncts.json):
-the Dakshina train selection that shipped the halant-cluster vowel model
-(paired against the previous simple-word model, build tag bengali_vowel_v1),
-Dakshina dev/test before and after, and BanglaTLit for the four shipped
-profiles, and requires them to match. It also re-checks the 2026-10-14
-rules-only (B1) bundle ablation, which T-0121 left unchanged. The rule-bundle and
-2026-10-05 runtime records are history. Aksharantar needs the pinned external
-archive and remains an offline step.
+Recomputes the conventions record (docs/reviews/2026-11-30-bengali-conventions.json,
+T-0128): the four shipped profiles before and after the ছ → ch default on
+Dakshina train/dev/test and BanglaTLit, the opt-in ছ chh and স s style reports,
+the lexicon's ছ spellings, and the 2026-10-14 rules-only (B1) bundle ablation,
+re-baselined because the ছ default moved it. "Before" is the shipped engine with
+consonant.bengali.ch disabled; it must equal the superseded 2026-10-21
+vowel-conjunct record's "after" and reproduce the 2026-10-14 ablation exactly.
+The T-0121 train selection is still recomputed with that rule disabled. The
+rule-bundle and 2026-10-05 runtime records are history. Aksharantar needs the
+pinned external archive and remains an offline step.
 """
 import json
 import math
@@ -15,12 +17,14 @@ from pathlib import Path
 import sys
 import unittest
 sys.path.insert(0, str(Path(__file__).parent/'bengali'))
-from bengali_training_data import ROOT, DAK_SHA, sha
+from bengali_training_data import ROOT, DAK_SHA
+import evaluate_conventions as conventions
 import evaluate_vowel_conjuncts as conjuncts
-import evaluate_rule_bundle as bundle
 import profiles
 
-RECORD = ROOT/'docs/reviews/2026-10-21-bengali-vowel-conjuncts.json'
+RECORD = ROOT/'docs/reviews/2026-11-30-bengali-conventions.json'
+CONJUNCTS = ROOT/'docs/reviews/2026-10-21-bengali-vowel-conjuncts.json'
+BUNDLE = ROOT/'docs/reviews/2026-10-14-bengali-rule-bundle.json'
 
 
 class BengaliProfilesTest(unittest.TestCase):
@@ -38,45 +42,60 @@ class BengaliProfilesTest(unittest.TestCase):
         else:
             self.assertEqual(got, want, path)
 
-    def test_record_inputs_and_criterion(self):
-        self.assertEqual(self.record['criterion'], conjuncts.CRITERION)
-        self.assertEqual(self.record['confirmation'], conjuncts.CONFIRMATION)
+    def test_record_inputs(self):
         for split in ('train', 'dev', 'test'):
             self.assertEqual(self.record['inputs_sha256'][f'benchmark/data/bengali/{split}.csv.gz'], DAK_SHA[split])
-        # The record describes the shipped model, inventory and rules.
-        self.assertEqual(self.record['inputs_sha256'], conjuncts.inputs())
-        self.assertTrue(self.record['Dakshina']['train']['ships'])
-        self.assertTrue(self.record['Dakshina']['dev']['confirmed'])
-        self.assertEqual(self.record['inputs_sha256']['lang/bengali/testdata/vowel_tree_simple_v1.json'],
-                         sha((ROOT/'lang/bengali/testdata/vowel_tree_simple_v1.json').read_bytes()))
+        # The record describes the shipped rules, symbols, model and lexicon.
+        self.assertEqual(self.record['inputs_sha256'], conventions.inputs())
+        self.assertEqual(self.record['before_definition'], conventions.BEFORE_DEFINITION)
+        self.assertEqual(self.record['disclosure'], conventions.DISCLOSURE)
+        self.assertTrue((ROOT/self.record['decision']).is_file())
+        self.assertEqual(conventions.BEFORE, conjuncts.PRE_T0128)
 
-    def test_train_selection(self):
-        # The retrained model must still win on train, paired, per eligibility stratum.
-        self.assert_close(json.loads(json.dumps(conjuncts.train_section())), self.record['Dakshina']['train'], 'train')
+    def test_before_is_the_superseded_record(self):
+        # Static: "before" equals the T-0121 record's shipped profiles and the
+        # T-0119 B1 ablation, so the ch-rule ablation is the pre-T-0128 engine.
+        old = json.loads(CONJUNCTS.read_text())
+        for split in ('train', 'dev', 'test'):
+            self.assert_close(self.record['Dakshina'][split]['before'], old['Dakshina'][split]['after'], split)
+        self.assert_close(self.record['BanglaTLit']['before'], old['BanglaTLit']['after']['full_sentences'], 'BanglaTLit')
+        bundle = json.loads(BUNDLE.read_text())['Dakshina']['train']['ablation']
+        self.assertEqual(self.record['rule_bundle_b1_ablation_train']['before'],
+                         {key: row['B1'] for key, row in bundle.items()})
+
+    def test_t0121_train_selection(self):
+        # The T-0121 selection, paired against the previous simple-word model,
+        # still reproduces with the pre-T-0128 ছ rendering.
+        old = json.loads(CONJUNCTS.read_text())
+        self.assert_close(json.loads(json.dumps(conjuncts.train_section(conjuncts.PRE_T0128))),
+                          old['Dakshina']['train'], 'train')
 
     def test_rule_bundle_b1_ablation(self):
-        # T-0121 left B1 untouched, so the T-0119 rules-only train ablation must
-        # still reproduce exactly (the model columns of that record are history).
-        old = json.loads((ROOT/'docs/reviews/2026-10-14-bengali-rule-bundle.json').read_text())
-        rows = profiles.references('train')
-        column = profiles.PROFILES.index('B1')
-        full = profiles.predict(rows)
-        for key, rules in bundle.BUNDLE.items():
-            without = profiles.predict(rows, rules)
-            wins = sum(f[column] in refs and w[column] not in refs for (_, refs), f, w in zip(rows, full, without))
-            losses = sum(w[column] in refs and f[column] not in refs for (_, refs), f, w in zip(rows, full, without))
-            changed = sum(f[column] != w[column] for f, w in zip(full, without))
-            self.assertEqual({'wins': wins, 'losses': losses, 'net': wins-losses, 'changed': changed},
-                             old['Dakshina']['train']['ablation'][key]['B1'], key)
+        # Re-baselined: ছ → ch moved ito (+2 net) and osuf (+3 net); every rule
+        # still passes the T-0119 criterion.
+        got = conventions.bundle_section()
+        self.assertEqual(got, self.record['rule_bundle_b1_ablation_train'])
+        for key, row in got['after'].items():
+            self.assertTrue(row['net'] > 0 and row['losses'] <= 0.25*row['wins'], key)
 
-    def test_dakshina_heldout_profiles(self):
-        dev = conjuncts.heldout_section('dev')
-        dev['confirmed'] = conjuncts.confirmed(dev)
-        self.assert_close(dev, self.record['Dakshina']['dev'], 'dev')
-        self.assert_close(conjuncts.heldout_section('test'), self.record['Dakshina']['test'], 'test')
+    def test_dakshina_profiles(self):
+        for split in ('train', 'dev', 'test'):
+            self.assert_close(conventions.dakshina_section(split), self.record['Dakshina'][split], split)
 
     def test_banglatlit_profiles(self):
-        self.assert_close(conjuncts.banglatlit_section(), self.record['BanglaTLit'], 'BanglaTLit')
+        self.assert_close(conventions.banglatlit_section(), self.record['BanglaTLit'], 'BanglaTLit')
+
+    def test_style_reports(self):
+        for split in ('train', 'dev', 'test'):
+            self.assert_close(conventions.style_section(split), self.record['style_reports'][split], split)
+        # The chh style is the pre-T-0128 rendering for the lexicon-free profiles.
+        for split in ('train', 'dev', 'test'):
+            for name in ('B1', 'model'):
+                self.assertEqual(self.record['style_reports'][split]['chh']['scores'][name],
+                                 self.record['Dakshina'][split]['before'][name])
+
+    def test_lexicon_chha_spellings(self):
+        self.assertEqual(conventions.lexicon_section(), self.record['lexicon'])
 
 
 if __name__ == '__main__':
