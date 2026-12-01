@@ -84,9 +84,11 @@ func New(language string) (*Gomanize, error) {
 	return NewWithOptions(language, NewOptions())
 }
 
-// ValidateOptions reports whether opts requests a component the language does
-// not provide: Rerank needs a language reranker (Hindi has one; Bengali does
-// not). Unsupported languages are left to NewWithOptions to report.
+// ValidateOptions reports whether opts requests a component or style the
+// language does not provide: Rerank needs a language reranker (Hindi has one;
+// Bengali does not), and the ChhAspirated and SibilantS spelling styles are
+// Bengali only (Hindi rejects them rather than silently ignoring them).
+// Unsupported languages are left to NewWithOptions to report.
 func ValidateOptions(language string, opts Options) error {
 	l := strings.ToLower(language)
 	lang, ok := languageByName(l)
@@ -95,6 +97,16 @@ func ValidateOptions(language string, opts Options) error {
 	}
 	if _, hasReranker := lang.(core.Reranker); opts.Rerank && !hasReranker {
 		return fmt.Errorf("rerank is not available for %s", l)
+	}
+	if l != "bengali" {
+		for _, style := range []struct {
+			set        bool
+			name, flag string
+		}{{opts.ChhAspirated, "ChhAspirated", "bn-chh"}, {opts.SibilantS, "SibilantS", "bn-s"}} {
+			if style.set {
+				return fmt.Errorf("%s (%s) is a Bengali-only style and is not available for %s", style.flag, style.name, l)
+			}
+		}
 	}
 	return nil
 }
@@ -130,7 +142,7 @@ func NewWithOptions(language string, opts Options, engineOpts ...EngineOption) (
 
 // SetOptions updates the options for this instance. It does not validate
 // opts: the engine ignores Rerank for a language without a reranker
-// (Bengali). Callers that accept untrusted options should check them with
+// (Bengali), and Hindi ignores the Bengali-only ChhAspirated and SibilantS. Callers that accept untrusted options should check them with
 // ValidateOptions first.
 func (g *Gomanize) SetOptions(opts Options) {
 	g.options = opts

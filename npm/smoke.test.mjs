@@ -66,17 +66,29 @@ for (const [name, engine] of [["ESM", g], ["CJS", g2]]) {
     assert.throws(() => engine.translit("আমি", { language: "bengali", ...opts }), /rerank is not available for bengali/, name);
     assert.equal(engine.translit("আমি", { language: "bengali" }), "ami", `${name}: runtime survives Bengali rerank`);
   }
+  // Bengali spelling styles (T-0128): ছ defaults to ch, স to sh; bnChh and bnS
+  // select the other convention, bypass the lexicon, and throw with Hindi.
+  assert.equal(engine.translit("আছে সোনার", { language: "bengali" }), "ache shonar", name);
+  assert.equal(engine.translit("আছে সোনার", { language: "bengali", bnChh: true }), "achhe shonar", name);
+  assert.equal(engine.translit("আছে সোনার", { language: "bengali", bnS: true }), "ache sonar", name);
+  assert.equal(engine.translit("আছে সোনার", { language: "bengali", bnChh: true, bnS: true, schwaModel: true, lexicon: true }), "achhe sonar", name);
+  for (const flag of ["bnChh", "bnS"]) {
+    assert.throws(() => engine.translit("गाना", { [flag]: true }), /Bengali-only style/, name);
+    assert.equal(engine.translit("गाना"), "gana", `${name}: runtime survives Hindi ${flag}`);
+  }
   // make npm-test supplies the freshly built CLI for cross-interface parity.
   if (process.env.GOMANIZE_CLI) {
     const profiles = [{}, { schwaModel: true }, { lexicon: true },
       { schwaModel: true, lexicon: true }, { schwaModel: true, rerank: true },
       { schwaModel: true, rerank: true, lexicon: true },
       { longVowels: true, schwaModel: true, rerank: true, lexicon: true },
-      { simpleNasals: true }, { keepMedialSchwa: true }];
+      { simpleNasals: true }, { keepMedialSchwa: true },
+      { bnChh: true }, { bnS: true }, { schwaModel: true, lexicon: true, bnChh: true, bnS: true }];
     for (const language of ["hindi", "bengali"]) {
-      const text = "সমতা, অডিও। আমি বাংলা\nनमस्ते दुनिया, जनता। English 123";
+      const text = "সমতা, অডিও। আমি বাংলা আছে সোনার\nनमस्ते दुनिया, जनता। English 123";
       for (const profile of profiles) {
         if (language === "bengali" && profile.rerank) continue; // rejected above
+        if (language === "hindi" && (profile.bnChh || profile.bnS)) continue; // rejected above
         const flags = Object.keys(profile).map(k => "--" + k.replace(/[A-Z]/g, c => "-"+c.toLowerCase()));
         const cli = execFileSync(process.env.GOMANIZE_CLI, ["--language="+language, ...flags, text], { encoding: "utf8" });
         assert.equal(engine.translit(text, { language, ...profile })+"\n", cli, `${name} ${language} ${JSON.stringify(profile)}`);

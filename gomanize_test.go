@@ -69,6 +69,15 @@ func TestPublicAPISurface(t *testing.T) {
 	if ValidateOptions("bengali", Options{Rerank: true}) == nil || ValidateOptions("bengali", Options{SchwaModel: true, Lexicon: true}) != nil {
 		t.Error("ValidateOptions(bengali) must reject exactly Rerank")
 	}
+	// The ছ/স spelling styles are Bengali-only: Hindi rejects them (T-0128).
+	for _, o := range []Options{{ChhAspirated: true}, {SibilantS: true}, {SchwaModel: true, SibilantS: true}} {
+		if _, err := NewWithOptions("Hindi", o); err == nil || !strings.Contains(err.Error(), "Bengali-only style") {
+			t.Errorf("NewWithOptions(hindi, %+v) error = %v", o, err)
+		}
+		if err := ValidateOptions("bengali", o); err != nil {
+			t.Errorf("ValidateOptions(bengali, %+v): %v", o, err)
+		}
+	}
 
 	// Options round-trip.
 	opts := NewOptions()

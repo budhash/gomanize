@@ -6,7 +6,7 @@
 /** Package version (kept in sync with package.json on release). */
 export const version = "1.2.1";
 
-const FLAGS = ["longVowels", "simpleNasals", "keepMedialSchwa", "schwaModel", "lexicon", "rerank"];
+const FLAGS = ["longVowels", "simpleNasals", "keepMedialSchwa", "schwaModel", "lexicon", "rerank", "bnChh", "bnS"];
 let _instance;
 
 const isNode = () =>

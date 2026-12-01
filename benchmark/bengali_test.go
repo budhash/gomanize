@@ -175,8 +175,10 @@ var bnPinnedRules = map[string]struct {
 	strict, any int
 	digest      string
 }{
-	"train": {8268, 14370, "210d1d52516626b529afa978d7fed88eb9dee6ba9f0c1f239deb8ebbc898c247"},
-	"dev":   {791, 1405, "8aede44fb0a26c73b70f07d0bd28e96d12dacc6e10078ece2b3ebd79080b9d63"},
+	// T-0128 (2026-11-30) ছ → ch default; was train 8268/14370 and dev 791/1405
+	// (docs/reviews/2026-11-30-bengali-conventions.md).
+	"train": {8397, 14514, "e6e6dcfa1ffdc557124c09d10eb8694854e5c79d53b4e1aca0c649e42757889d"},
+	"dev":   {808, 1430, "86dcb219b9d82a241672efc77b9706d84cbc174ecf6c97db6eb3454c6db67d51"},
 }
 
 func TestBenchmarkBengali(t *testing.T) {

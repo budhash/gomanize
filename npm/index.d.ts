@@ -22,13 +22,17 @@ export interface Options {
   lexicon?: boolean;
   /** Learned model: re-rank candidates with a character LM. Hindi only; with Bengali, translit throws. */
   rerank?: boolean;
+  /** Bengali style: write ছ as "chh" instead of the default "ch" (আছে → achhe). Bengali only; with Hindi, translit throws. */
+  bnChh?: boolean;
+  /** Bengali style: write স as "s" everywhere instead of "sh" (সোনার → sonar). Bengali only; with Hindi, translit throws. */
+  bnS?: boolean;
 }
 
 export interface Gomanize {
   /**
    * Romanize text in the selected language into Latin script. Whitespace and punctuation are
-   * preserved; words are romanized in place. Unsupported languages, and rerank
-   * with Bengali, throw Error.
+   * preserved; words are romanized in place. Unsupported languages, rerank
+   * with Bengali, and bnChh/bnS with Hindi throw Error.
    */
   translit(text: string, options?: Options): string;
 }

@@ -52,7 +52,7 @@ func TestBengaliLexiconHeldoutIsolation(t *testing.T) {
 var bnPinnedLexiconTrain = struct {
 	b1Strict, b1Any, modelStrict, modelAny, hits int
 	digest                                       string
-}{12739, 17718, 13199, 18500, 8976, "92af6d72f205a9ccbe31ec8f3baa98f4eb322436839aa72e3b62d66d18e6c50f"} // model-lexicon was 13159/18373 before T-0121
+}{12819, 17813, 13307, 18614, 8976, "d5028d2d99d6411b7e32c596cb6ee43b4768288eee4564478fda415e5cf7228e"} // T-0128 ছ → ch: was 12739/17718 and 13199/18500 (model-lexicon was 13159/18373 before T-0121)
 
 func TestBenchmarkBengaliLexicon(t *testing.T) {
 	options := []gomanize.Options{{}, {SchwaModel: true}, {Lexicon: true}, {SchwaModel: true, Lexicon: true}}

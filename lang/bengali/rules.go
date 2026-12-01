@@ -96,6 +96,14 @@ func RuleCatalog() core.RuleCatalog {
 	add("consonant.bengali.s-cluster", core.PhaseConsonant, 70, func(u *core.Unit, w *core.Word) bool {
 		return source(u, "স") && u.Next != nil && brahmic.IsAfterHalant(u.Next) && oneOf(u.Next, "তথটঠনপফকখ")
 	}, func(u *core.Unit, w *core.Word) { u.BaseRom = "s" })
+	// T-0128 conventions (docs/reviews/2026-11-30-bengali-conventions-decision.md).
+	// ছ defaults to ch; ChhAspirated keeps the symbol's chh.
+	add("consonant.bengali.ch", core.PhaseConsonant, 72, func(u *core.Unit, w *core.Word) bool { return !w.Options.ChhAspirated && source(u, "ছ") }, func(u *core.Unit, w *core.Word) { u.BaseRom = "ch" })
+	c.Consonant[len(c.Consonant)-1].Conditional = "!ChhAspirated"
+	// স stays sh by default; SibilantS writes s everywhere. It outranks
+	// s-cluster, so that special case never fires under the style.
+	add("consonant.bengali.s-style", core.PhaseConsonant, 71, func(u *core.Unit, w *core.Word) bool { return w.Options.SibilantS && source(u, "স") }, func(u *core.Unit, w *core.Word) { u.BaseRom = "s" })
+	c.Consonant[len(c.Consonant)-1].Conditional = "SibilantS"
 	add("consonant.bengali.initial-phala", core.PhaseConsonant, 60, func(u *core.Unit, w *core.Word) bool { return phala(u) && u.Prev.IsWordInitial() }, func(u *core.Unit, w *core.Word) {
 		u.BaseRom = ""
 		if source(u, "য") {

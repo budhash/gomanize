@@ -63,6 +63,10 @@ func main() {
 			opts.Lexicon = true
 		case arg == "--rerank":
 			opts.Rerank = true
+		case arg == "--bn-chh":
+			opts.ChhAspirated = true
+		case arg == "--bn-s":
+			opts.SibilantS = true
 		case arg == "--debug":
 			debug = true
 		case arg == "--list-rules":
@@ -289,6 +293,8 @@ func printUsage() {
 	fmt.Fprintln(os.Stderr, "  --schwa-model            Use the learned schwa classifier instead of heuristic rules")
 	fmt.Fprintln(os.Stderr, "  --lexicon                Use the high-confidence lexicon for known words (rules for OOV)")
 	fmt.Fprintln(os.Stderr, "  --rerank                 Pick the best candidate with a character LM (Hindi only)")
+	fmt.Fprintln(os.Stderr, "  --bn-chh                 Write ছ as 'chh' instead of the default 'ch' (আছে→achhe) (Bengali only)")
+	fmt.Fprintln(os.Stderr, "  --bn-s                   Write স as 's' everywhere instead of 'sh' (সোনার→sonar) (Bengali only)")
 	fmt.Fprintln(os.Stderr, "  --debug                  Show debug info (parsed units, rule applications)")
 	fmt.Fprintln(os.Stderr, "  --input=FILE             Read input lines from file (one per line)")
 	fmt.Fprintln(os.Stderr, "  --test=FILE              Test against expected values (TSV format)")
@@ -340,6 +346,9 @@ func formatConditional(cond string) string {
 	return fmt.Sprintf("needs --%s", toFlagName(cond))
 }
 
+// fieldFlags names CLI flags that do not follow the field-name convention.
+var fieldFlags = map[string]string{"ChhAspirated": "bn-chh", "SibilantS": "bn-s"}
+
 // toFlagName converts a Go field name to a CLI flag name (e.g., "LongVowels" -> "long-vowels")
 // Handles negation prefix: "!KeepMedialSchwa" -> "no --keep-medial-schwa"
 func toFlagName(fieldName string) string {
@@ -350,6 +359,12 @@ func toFlagName(fieldName string) string {
 		fieldName = strings.TrimPrefix(fieldName, "!")
 	}
 
+	if flag, ok := fieldFlags[fieldName]; ok {
+		if negated {
+			return "no " + flag
+		}
+		return flag
+	}
 	var result []rune
 	for i, r := range fieldName {
 		if i > 0 && r >= 'A' && r <= 'Z' {

@@ -42,12 +42,17 @@ are case-insensitive at runtime. The TypeScript type uses canonical lowercase na
 | learned | `schwaModel` | decision-tree schwa classifier |
 | learned | `lexicon` | prefer attested spellings |
 | learned | `rerank` | rank candidates with a character LM (Hindi only) |
+| Bengali style | `bnChh` | write ছ as "chh" instead of the default "ch" (আছে → achhe) |
+| Bengali style | `bnS` | write স as "s" everywhere instead of "sh" (সোনার → sonar) |
 
 For Bengali, `schwaModel` enables the three-way vowel model, the recommended
 Bengali profile; `rerank` is Hindi-only and throws `Error` with Bengali.
-`lexicon` remains opt-in and can change spelling style. The three Hindi rule
-tweaks do not implement Bengali rendering styles; supplying any of them bypasses
-Bengali lexicon lookup. Language selection
+Bengali writes ছ as `ch` and স as `sh` by default; `bnChh` and `bnS` select the
+other convention and throw `Error` with Hindi.
+`lexicon` remains opt-in and can change spelling style. The Bengali styles and
+the three Hindi rule tweaks are non-default styles; supplying any of them
+bypasses Bengali lexicon lookup, so an attested spelling never overrides the
+requested style. Language selection
 is explicit, not script detection. Input in other scripts is preserved.
 
 ## Notes
