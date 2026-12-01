@@ -44,6 +44,7 @@ Tags: `@deps=` `@rel=` `@branch=` `@pr=` `@issue=` `@tags=` `@effort=` `@system=
 
 - [ ] (F-0013) [P2] [todo] Bengali keel follow-ups (docs/reviews/2026-10-07-bengali-keel.md) @tags=keel @shadow
   - [x] (T-0128) [P2] [done] Bengali conventions per T-0117 decision: ছ -> ch by default (opt-in chh style), স stays sh by default (opt-in s style); Go/CLI/npm/web flags, lexicon bypass, deliberate pin update @tags=quality-review,linguistics @done=2026-11-30
+  - [ ] (T-0129) [P3] [todo] Spike: compiled count tables + tiny pure-Go model for Bengali vowel decisions (design note 2026-11-30); preregister, fresh validation slice from train, Aksharantar unseen slice once @tags=research,model
 - [ ] (F-0011) [P2] [todo] Bengali (Bangla) support @shadow
   - [x] (T-0050) [P2] [done] Part A: generalize Brahmic layer (ScriptProfile config + SchwaRom); zero Hindi regression + golden snapshot @done=2026-10-04 @tags=as-built-SchwaQuality
   - [ ] (T-0058) [P2] [todo] A.2: measure second-unit cccc-final index correction against attested Hindi data; review per-input snapshot deltas separately @deps=T-0050
