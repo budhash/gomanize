@@ -48,6 +48,20 @@ tagged release also has auto-generated notes on the
       ([record](docs/reviews/2026-10-21-bengali-vowel-conjuncts.md)).
     - The model pins and the lyrics pilot record were regenerated. The B1 pins,
       the B1 gate and the Hindi snapshot did not change.
+  - Spelling conventions (T-0128, a maintainer decision, not selected on data).
+    ছ is written `ch` by default instead of `chh` (আছে→ache; rule
+    `consonant.bengali.ch`); স stays `sh`. Two opt-in styles select the other
+    convention: `Options.ChhAspirated` (CLI `--bn-chh`, npm/WASM `bnChh`) writes
+    ছ as `chh`, and `Options.SibilantS` (`--bn-s`, `bnS`; rule
+    `consonant.bengali.s-style`) writes স as `s` everywhere (সোনার→sonar),
+    retiring the `s-cluster` special case. শ/ষ are unchanged. The styles bypass
+    the lexicon and are rejected for Hindi. The web demo shows them for Bengali.
+    - Held-out Dakshina match-any with the new default: rules 58.68% → 59.04%,
+      model 64.76% → 65.24%. The opt-in `s` style scores 71.16% with the model.
+    - Bengali rules, model and lexicon pins and the lyrics pilot record were
+      regenerated; draft agreement fell because the drafts use `chh`. The B1
+      gate still passes and the Hindi snapshot did not change
+      ([record](docs/reviews/2026-11-30-bengali-conventions.md)).
   - Frozen, normalized training partitions with held-out exclusions (schema 2
     also excludes khanda-ta and malformed-আ variants of held-out words).
   - Evaluation fixtures: pinned BanglaTLit test split, reviewed Bengali and
@@ -56,8 +70,8 @@ tagged release also has auto-generated notes on the
     and a source-pinned lyrics pilot (first four songs of the 1913 Gitanjali)
     with **unreviewed** references pending attestation.
 - `gomanize.ValidateOptions(language, opts)` reports options a language does
-  not support (today: `Rerank` with Bengali); `NewWithOptions` and the WASM
-  bridge use it.
+  not support (today: `Rerank` with Bengali, and `ChhAspirated`/`SibilantS`
+  with Hindi); `NewWithOptions` and the WASM bridge use it.
 - `Options.InherentVowelA` for profile-aware rendering (Go API only); no Hindi
   output change.
 - `core.Options.DefaultStyle()`, `core.Canonicalizer`, `brahmic.Canonicalize`

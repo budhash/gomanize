@@ -12,12 +12,19 @@ PROFILES = ('B1', 'model', 'lexicon', 'model_lexicon')
 SIMPLE_V1 = ('bengali_vowel_v1',)
 
 
-def predict(rows, disable=(), tags=()):
+STYLES = ('bn-chh', 'bn-s')
+
+
+def predict(rows, disable=(), tags=(), styles=()):
     """Outputs per row for PROFILES; disable names rules to ablate in every profile,
-    tags selects Go build tags (SIMPLE_V1 = the previous vowel model)."""
+    tags selects Go build tags (SIMPLE_V1 = the previous vowel model), styles
+    adds spelling styles from STYLES to every profile (they bypass the lexicon)."""
+    if set(styles) - set(STYLES):
+        raise ValueError(f'unknown style {styles}')
     command = ['go', 'run'] + (['-tags', ','.join(tags)] if tags else []) + ['./tools/bengali/render_profiles']
     if disable:
         command += ['-disable', ','.join(disable)]
+    command += ['-'+style for style in styles]
     proc = subprocess.run(command, cwd=ROOT,
                           input=''.join(json.dumps(w, ensure_ascii=False)+'\n' for w, _ in rows),
                           text=True, capture_output=True, check=True)

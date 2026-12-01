@@ -69,7 +69,7 @@ func TestBengaliLexiconEntriesAndStyles(t *testing.T) {
 		if e.Transliterate(word) == entries[word] {
 			t.Fatalf("style probe %s does not distinguish lookup from rules", word)
 		}
-		for _, opts := range []core.Options{{InherentVowelA: true}, {LongVowels: true}, {SimpleNasals: true}, {KeepMedialSchwa: true}, {InherentVowelA: true, SchwaModel: true}} {
+		for _, opts := range []core.Options{{InherentVowelA: true}, {LongVowels: true}, {SimpleNasals: true}, {KeepMedialSchwa: true}, {InherentVowelA: true, SchwaModel: true}, {ChhAspirated: true}, {SibilantS: true}, {SibilantS: true, SchwaModel: true}} {
 			expected := e.TransliterateWithOptions(word, opts)
 			opts.Lexicon = true
 			if got, found := (Bengali{}).LexiconLookupWithOptions(word, opts); found || got != "" {
@@ -86,5 +86,34 @@ func TestBengaliLexiconEntriesAndStyles(t *testing.T) {
 	got, debug := e.TransliterateDebug("অডিও", core.Options{Lexicon: true})
 	if got != "audio" || debug != nil {
 		t.Fatal("lexicon debug short-circuit contract changed")
+	}
+}
+
+// The T-0128 spelling styles bypass the lexicon, so an attested spelling in
+// the other convention never overrides the requested style (train entries:
+// সোনার sonar, ছবি chhobi).
+func TestBengaliLexiconConventionStylesBypass(t *testing.T) {
+	e := core.NewEngine(Bengali{}, colloquial.Colloquial{})
+	for _, tc := range []struct {
+		word, lexicon, styled string
+		opts                  core.Options
+	}{
+		{"সোনার", "sonar", "shonar", core.Options{Lexicon: true, ChhAspirated: true}},
+		{"ছবি", "chhobi", "chobi", core.Options{Lexicon: true, SibilantS: true}},
+		{"ছবি", "chhobi", "chhobi", core.Options{Lexicon: true, ChhAspirated: true}},
+		{"সোনার", "sonar", "sonar", core.Options{Lexicon: true, SibilantS: true, SchwaModel: true}},
+	} {
+		if got := e.TransliterateWithOptions(tc.word, core.Options{Lexicon: true}); got != tc.lexicon {
+			t.Fatalf("%s: lexicon %s != %s", tc.word, got, tc.lexicon)
+		}
+		if tc.opts.DefaultStyle() {
+			t.Fatalf("%+v must not be default style", tc.opts)
+		}
+		if _, found := (Bengali{}).LexiconLookupWithOptions(tc.word, tc.opts); found {
+			t.Fatalf("%s %+v: lookup not bypassed", tc.word, tc.opts)
+		}
+		if got := e.TransliterateWithOptions(tc.word, tc.opts); got != tc.styled {
+			t.Fatalf("%s %+v: %s != %s", tc.word, tc.opts, got, tc.styled)
+		}
 	}
 }

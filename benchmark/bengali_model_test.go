@@ -17,10 +17,12 @@ var bnPinnedModel = map[string]struct {
 	strict, any, changed int
 	digest               string
 }{
+	// T-0128 (2026-11-30) ছ → ch default; was train 9292/15846/5051 and dev
+	// 914/1590/567 (docs/reviews/2026-11-30-bengali-conventions.md). Before that,
 	// T-0121 (2026-10-21) halant-cluster retrain; was train 9238/15656/3219 and
 	// dev 909/1577/393 (docs/reviews/2026-10-21-bengali-vowel-conjuncts.md).
-	"train": {9292, 15846, 5051, "c6f98cfb6ccce7e4233b2202f0766b5a4bf03768cc4ad3908ee40c59e5a0942c"},
-	"dev":   {914, 1590, 567, "9d70008d80f6bc6493597f10e2b6d7aa55d24ffc578640cf1bd41112d0360fb5"},
+	"train": {9484, 16037, 5051, "11d3f36a17f71f0b3e139c80ccd67950e7bb9e5aac81d41bdc01bce6456af29e"},
+	"dev":   {939, 1617, 567, "87ea3bdef0a037012532ebbfc3c12e9d1619e1d4d321ce618c3a0296a43828bc"},
 }
 
 func TestBengaliVowelModel(t *testing.T) {

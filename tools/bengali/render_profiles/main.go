@@ -1,7 +1,9 @@
 // Command render_profiles streams the Bengali B1, model, lexicon and
 // model+lexicon profiles for JSON-encoded words read one per line.
 // -disable takes comma-separated rule patterns to disable in every profile
-// (rule ablations, without code edits).
+// (rule ablations, without code edits). -bn-chh and -bn-s add the T-0128
+// spelling styles to every profile; styles bypass the lexicon, so the lexicon
+// profiles then equal their lexicon-free counterparts.
 package main
 
 import (
@@ -17,6 +19,8 @@ import (
 
 func main() {
 	disable := flag.String("disable", "", "comma-separated rule patterns to disable")
+	chh := flag.Bool("bn-chh", false, "write ছ as chh (Options.ChhAspirated) in every profile")
+	sibilant := flag.Bool("bn-s", false, "write স as s (Options.SibilantS) in every profile")
 	flag.Parse()
 	var disabled []string
 	if *disable != "" {
@@ -24,6 +28,7 @@ func main() {
 	}
 	var engines []*gomanize.Gomanize
 	for _, opts := range []gomanize.Options{{}, {SchwaModel: true}, {Lexicon: true}, {SchwaModel: true, Lexicon: true}} {
+		opts.ChhAspirated, opts.SibilantS = *chh, *sibilant
 		g, err := gomanize.NewWithOptions("bengali", opts, gomanize.WithDisabledRules(disabled...))
 		if err != nil {
 			panic(err)

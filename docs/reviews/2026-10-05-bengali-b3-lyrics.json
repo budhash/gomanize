@@ -3,70 +3,70 @@
     "all_lines": {
       "lines": 82,
       "B1": {
-        "exact_lines": 47,
-        "exact_fraction": 0.573170731707317,
-        "macro_line_CER": 0.019476277309721183,
-        "micro_CER": 0.01998001998001998,
-        "edits": 40,
+        "exact_lines": 46,
+        "exact_fraction": 0.5609756097560976,
+        "macro_line_CER": 0.02244269177476895,
+        "micro_CER": 0.023476523476523476,
+        "edits": 47,
         "reference_characters": 2002
       },
       "model": {
-        "exact_lines": 58,
-        "exact_fraction": 0.7073170731707317,
-        "macro_line_CER": 0.015460761686033199,
-        "micro_CER": 0.015984015984015984,
-        "edits": 32,
+        "exact_lines": 52,
+        "exact_fraction": 0.6341463414634146,
+        "macro_line_CER": 0.018427176151080967,
+        "micro_CER": 0.01948051948051948,
+        "edits": 39,
         "reference_characters": 2002
       },
       "lexicon": {
         "exact_lines": 40,
         "exact_fraction": 0.4878048780487805,
-        "macro_line_CER": 0.027663755200365774,
-        "micro_CER": 0.027972027972027972,
-        "edits": 56,
+        "macro_line_CER": 0.03063016966541355,
+        "micro_CER": 0.03146853146853147,
+        "edits": 63,
         "reference_characters": 2002
       },
       "model_lexicon": {
-        "exact_lines": 52,
-        "exact_fraction": 0.6341463414634146,
-        "macro_line_CER": 0.023067519483762587,
-        "micro_CER": 0.023476523476523476,
-        "edits": 47,
+        "exact_lines": 47,
+        "exact_fraction": 0.573170731707317,
+        "macro_line_CER": 0.026033933948810355,
+        "micro_CER": 0.026973026973026972,
+        "edits": 54,
         "reference_characters": 2002
       }
     },
     "unique_native_lines": {
       "lines": 71,
       "B1": {
-        "exact_lines": 41,
-        "exact_fraction": 0.5774647887323944,
-        "macro_line_CER": 0.019214795867505692,
-        "micro_CER": 0.019751693002257337,
-        "edits": 35,
+        "exact_lines": 40,
+        "exact_fraction": 0.5633802816901409,
+        "macro_line_CER": 0.02264079567220875,
+        "micro_CER": 0.023702031602708805,
+        "edits": 42,
         "reference_characters": 1772
       },
       "model": {
-        "exact_lines": 48,
-        "exact_fraction": 0.676056338028169,
-        "macro_line_CER": 0.017185400149798236,
-        "micro_CER": 0.017494356659142212,
-        "edits": 31,
+        "exact_lines": 42,
+        "exact_fraction": 0.5915492957746479,
+        "macro_line_CER": 0.02061139995450129,
+        "micro_CER": 0.02144469525959368,
+        "edits": 38,
         "reference_characters": 1772
       },
       "lexicon": {
         "exact_lines": 36,
         "exact_fraction": 0.5070422535211268,
-        "macro_line_CER": 0.024996537019836205,
-        "micro_CER": 0.025395033860045147,
-        "edits": 45,
+        "macro_line_CER": 0.028422536824539255,
+        "micro_CER": 0.029345372460496615,
+        "edits": 52,
         "reference_characters": 1772
       },
       "model_lexicon": {
-        "exact_lines": 44,
-        "exact_fraction": 0.6197183098591549,
-        "macro_line_CER": 0.022296450490592864,
-        "micro_CER": 0.022573363431151242,
-        "edits": 40,
+        "exact_lines": 39,
+        "exact_fraction": 0.5492957746478874,
+        "macro_line_CER": 0.025722450295295914,
+        "micro_CER": 0.02652370203160271,
+        "edits": 47,
         "reference_characters": 1772
       }
     },
@@ -110,33 +110,33 @@
       "B1": {
         "exact_lines": 18,
         "exact_fraction": 0.9,
-        "macro_line_CER": 0.0037087912087912086,
-        "micro_CER": 0.004329004329004329,
-        "edits": 2,
+        "macro_line_CER": 0.005494505494505494,
+        "micro_CER": 0.006493506493506494,
+        "edits": 3,
         "reference_characters": 462
       },
       "model": {
         "exact_lines": 17,
         "exact_fraction": 0.85,
-        "macro_line_CER": 0.007554945054945056,
-        "micro_CER": 0.008658008658008658,
-        "edits": 4,
+        "macro_line_CER": 0.00934065934065934,
+        "micro_CER": 0.010822510822510822,
+        "edits": 5,
         "reference_characters": 462
       },
       "lexicon": {
         "exact_lines": 15,
         "exact_fraction": 0.75,
-        "macro_line_CER": 0.02327400860009556,
-        "micro_CER": 0.023809523809523808,
-        "edits": 11,
+        "macro_line_CER": 0.02505972288580984,
+        "micro_CER": 0.025974025974025976,
+        "edits": 12,
         "reference_characters": 462
       },
       "model_lexicon": {
         "exact_lines": 14,
         "exact_fraction": 0.7,
-        "macro_line_CER": 0.027120162446249402,
-        "micro_CER": 0.02813852813852814,
-        "edits": 13,
+        "macro_line_CER": 0.028905876731963688,
+        "micro_CER": 0.030303030303030304,
+        "edits": 14,
         "reference_characters": 462
       }
     },
@@ -145,68 +145,68 @@
       "B1": {
         "exact_lines": 10,
         "exact_fraction": 0.5,
-        "macro_line_CER": 0.021866981124280902,
-        "micro_CER": 0.023762376237623763,
-        "edits": 12,
+        "macro_line_CER": 0.028852761547561324,
+        "micro_CER": 0.031683168316831684,
+        "edits": 16,
         "reference_characters": 505
       },
       "model": {
-        "exact_lines": 15,
-        "exact_fraction": 0.75,
-        "macro_line_CER": 0.013268297475194027,
-        "micro_CER": 0.013861386138613862,
-        "edits": 7,
+        "exact_lines": 11,
+        "exact_fraction": 0.55,
+        "macro_line_CER": 0.02025407789847445,
+        "micro_CER": 0.02178217821782178,
+        "edits": 11,
         "reference_characters": 505
       },
       "lexicon": {
         "exact_lines": 8,
         "exact_fraction": 0.4,
-        "macro_line_CER": 0.02922412398142376,
-        "micro_CER": 0.031683168316831684,
-        "edits": 16,
+        "macro_line_CER": 0.03620990440470418,
+        "micro_CER": 0.039603960396039604,
+        "edits": 20,
         "reference_characters": 505
       },
       "model_lexicon": {
-        "exact_lines": 13,
-        "exact_fraction": 0.65,
-        "macro_line_CER": 0.020625440332336882,
-        "micro_CER": 0.02178217821782178,
-        "edits": 11,
+        "exact_lines": 9,
+        "exact_fraction": 0.45,
+        "macro_line_CER": 0.027611220755617304,
+        "micro_CER": 0.0297029702970297,
+        "edits": 15,
         "reference_characters": 505
       }
     },
     "song_3": {
       "lines": 20,
       "B1": {
-        "exact_lines": 9,
-        "exact_fraction": 0.45,
-        "macro_line_CER": 0.02852961852961853,
-        "micro_CER": 0.026052104208416832,
-        "edits": 13,
+        "exact_lines": 8,
+        "exact_fraction": 0.4,
+        "macro_line_CER": 0.03192042312731967,
+        "micro_CER": 0.03006012024048096,
+        "edits": 15,
         "reference_characters": 499
       },
       "model": {
-        "exact_lines": 17,
-        "exact_fraction": 0.85,
-        "macro_line_CER": 0.01063011063011063,
-        "micro_CER": 0.01002004008016032,
-        "edits": 5,
+        "exact_lines": 15,
+        "exact_fraction": 0.75,
+        "macro_line_CER": 0.014020915227811778,
+        "micro_CER": 0.014028056112224449,
+        "edits": 7,
         "reference_characters": 499
       },
       "lexicon": {
         "exact_lines": 8,
         "exact_fraction": 0.4,
-        "macro_line_CER": 0.03501566122255777,
-        "micro_CER": 0.03206412825651302,
-        "edits": 16,
+        "macro_line_CER": 0.038406465820258924,
+        "micro_CER": 0.036072144288577156,
+        "edits": 18,
         "reference_characters": 499
       },
       "model_lexicon": {
-        "exact_lines": 16,
-        "exact_fraction": 0.8,
-        "macro_line_CER": 0.017116153323049874,
-        "micro_CER": 0.01603206412825651,
-        "edits": 8,
+        "exact_lines": 15,
+        "exact_fraction": 0.75,
+        "macro_line_CER": 0.020506957920751023,
+        "micro_CER": 0.02004008016032064,
+        "edits": 10,
         "reference_characters": 499
       }
     },
@@ -215,7 +215,7 @@
       "B1": {
         "exact_lines": 10,
         "exact_fraction": 0.45454545454545453,
-        "macro_line_CER": 0.023406678279242,
+        "macro_line_CER": 0.023406678279241998,
         "micro_CER": 0.024253731343283583,
         "edits": 13,
         "reference_characters": 536
@@ -223,7 +223,7 @@
       "model": {
         "exact_lines": 9,
         "exact_fraction": 0.4090909090909091,
-        "macro_line_CER": 0.029032517956805805,
+        "macro_line_CER": 0.029032517956805812,
         "micro_CER": 0.029850746268656716,
         "edits": 16,
         "reference_characters": 536
@@ -231,7 +231,7 @@
       "lexicon": {
         "exact_lines": 9,
         "exact_fraction": 0.4090909090909091,
-        "macro_line_CER": 0.02355236592492965,
+        "macro_line_CER": 0.023552365924929642,
         "micro_CER": 0.024253731343283583,
         "edits": 13,
         "reference_characters": 536
@@ -239,7 +239,7 @@
       "model_lexicon": {
         "exact_lines": 9,
         "exact_fraction": 0.4090909090909091,
-        "macro_line_CER": 0.02701370343799129,
+        "macro_line_CER": 0.027013703437991296,
         "micro_CER": 0.027985074626865673,
         "edits": 15,
         "reference_characters": 536
@@ -247,10 +247,10 @@
     }
   },
   "equal_weight_song_macro_CER": {
-    "B1": 0.019378017285483162,
-    "model": 0.015121467779263879,
-    "lexicon": 0.027766539932251685,
-    "model_lexicon": 0.02296886488490686
+    "B1": 0.02241859211215712,
+    "model": 0.018162042605937845,
+    "lexicon": 0.030807114758925648,
+    "model_lexicon": 0.026009439711580828
   },
   "overlap": {
     "types": 213,
@@ -472,10 +472,10 @@
         "হে"
       ],
       "profiles": {
-        "B1": "tomari ichchha kor he purno",
-        "model": "tomari ichchha kor he purno",
-        "lexicon": "tomari ichchha kor he purno",
-        "model_lexicon": "tomari ichchha kor he purno"
+        "B1": "tomari ichcha kor he purno",
+        "model": "tomari ichcha kor he purno",
+        "lexicon": "tomari ichcha kor he purno",
+        "model_lexicon": "tomari ichcha kor he purno"
       }
     },
     {
@@ -661,10 +661,10 @@
         "যা"
       ],
       "profiles": {
-        "B1": "na chahite more ja korechh dan,",
-        "model": "na chahite more ja korechho dan,",
-        "lexicon": "na chahite more ja korechh dan,",
-        "model_lexicon": "na chahite more ja korechho dan,"
+        "B1": "na chahite more ja korech dan,",
+        "model": "na chahite more ja korecho dan,",
+        "lexicon": "na chahite more ja korech dan,",
+        "model_lexicon": "na chahite more ja korecho dan,"
       }
     },
     {
@@ -693,10 +693,10 @@
         "দিনে"
       ],
       "profiles": {
-        "B1": "dine dine tumi nitechh amay",
-        "model": "dine dine tumi nitechho amay",
-        "lexicon": "dine dine tumi nitechh amay",
-        "model_lexicon": "dine dine tumi nitechho amay"
+        "B1": "dine dine tumi nitech amay",
+        "model": "dine dine tumi nitecho amay",
+        "lexicon": "dine dine tumi nitech amay",
+        "model_lexicon": "dine dine tumi nitecho amay"
       }
     },
     {
@@ -727,10 +727,10 @@
         "হ"
       ],
       "profiles": {
-        "B1": "oti ichchhar shongkot h’te",
-        "model": "oti ichchhar shongkot ho’te",
-        "lexicon": "oti ichchhar shongkot h’te",
-        "model_lexicon": "oti ichchhar shongkot ho’te"
+        "B1": "oti ichchar shongkot h’te",
+        "model": "oti ichchar shongkot ho’te",
+        "lexicon": "oti ichchar shongkot h’te",
+        "model_lexicon": "oti ichchar shongkot ho’te"
       }
     },
     {
@@ -892,10 +892,10 @@
         "হ"
       ],
       "profiles": {
-        "B1": "adha-ichchhar shongkot h’te",
-        "model": "adha-ichchhar shongkot ho’te",
-        "lexicon": "adha-ichchhar shongkot h’te",
-        "model_lexicon": "adha-ichchhar shongkot ho’te"
+        "B1": "adha-ichchar shongkot h’te",
+        "model": "adha-ichchar shongkot ho’te",
+        "lexicon": "adha-ichchar shongkot h’te",
+        "model_lexicon": "adha-ichchar shongkot ho’te"
       }
     },
     {
@@ -980,10 +980,10 @@
         "যাই"
       ],
       "profiles": {
-        "B1": "purano abash chhere jai jobe,",
-        "model": "purano abash chhere jai jobe,",
-        "lexicon": "purano abas chhere jai jobe,",
-        "model_lexicon": "purano abas chhere jai jobe,"
+        "B1": "purano abash chere jai jobe,",
+        "model": "purano abash chere jai jobe,",
+        "lexicon": "purano abas chere jai jobe,",
+        "model_lexicon": "purano abas chere jai jobe,"
       }
     },
     {
@@ -1161,10 +1161,10 @@
         "তুমি"
       ],
       "profiles": {
-        "B1": "shobare milaye tumi jagitechh",
-        "model": "shobare milaye tumi jagitechho",
-        "lexicon": "shobare milaye tumi jagitechh",
-        "model_lexicon": "shobare milaye tumi jagitechho"
+        "B1": "shobare milaye tumi jagitech",
+        "model": "shobare milaye tumi jagitecho",
+        "lexicon": "shobare milaye tumi jagitech",
+        "model_lexicon": "shobare milaye tumi jagitecho"
       }
     },
     {
@@ -1568,10 +1568,10 @@
     "core/engine.go": "cc1d59644b37e5b147c612ee18a24ec757929dfc59b24e6ea8e78cf909194c83",
     "core/interfaces.go": "c5bc611f772f14db828523af2341302dbce2778479902209e15a6b03485bbed6",
     "core/rule.go": "6a7f43bd053ef0911d052d5c2017d854ff8238228e26d0d57683cf6460f9e964",
-    "core/types.go": "c7bfeba48a7d92be21cf484cb3f93a1fef1fd25e8c44b0ac9dcff40a05fd5997",
-    "gomanize.go": "afb2e656775137c4e1e3c51c7189fc6c0a5aa64228debe60360aeb7178895c7f",
+    "core/types.go": "9f1b23b45005a63f10f8b5ed3a17c77e5a2e9c9111ce19987a2e45472cdfe016",
+    "gomanize.go": "07967d18c8c5591f4daa540a5cb45366f5282760872cb6c4bb4f08866a4594ef",
     "lang/bengali/lexicon.go": "2e70e18c7481ed3fe5cedf2030bb7c6dd653b570de76f7080d65fd024a3a61c0",
-    "lang/bengali/rules.go": "ea0075b3e1bfff2ccc89ba2460222631ecd95769b0f3891cacca85df9052e5d1",
+    "lang/bengali/rules.go": "91e775435e0c135804f8a09d5042ecec1ce6358545fe7bef0b905f64d557b6c2",
     "lang/bengali/symbols.go": "23510f8f62b9d795558ca638dfa3cbd93f50fab7f33f0022f5412ff9c09417d4",
     "lang/bengali/vowel_model.go": "20849f70f6f7fe15c607670ce9f3630492623bb4c8cea9c296b8210a084f9cb8",
     "lang/bengali/vowel_model_v1.go": "b4b9f356cb35bf9c32461b2de739c7f1bff8e675cfe81b1b0de068f6889eece1",
@@ -1588,8 +1588,8 @@
     "tools/audit_bengali_training_overlap.py": "6a478e807b9ed673960e367e5960b56bef1668dff8a1f420879854d937ea8d2a",
     "tools/bengali/evaluate_external.py": "806fb46b3b691d3151d375c2a104a564c6abef905a787b7854933489ac173642",
     "tools/bengali/evaluate_lyrics.py": "408fabee62f378a0d1c2cab176b11740651575a9d1c4ad853803e223a263b569",
-    "tools/bengali/profiles.py": "ab79d33a03d8453c037cf50677a83bc397bf9f021fa99bbbba34d201b29828e9",
-    "tools/bengali/render_profiles/main.go": "4b8b7aeb2f49680d98c2f674514b66a584099abcaed384f5812f82c647709063",
+    "tools/bengali/profiles.py": "691690a4bed21b5a5d9b4e157a8386b539336cc68ac3d95d06ab75a1db357660",
+    "tools/bengali/render_profiles/main.go": "4d077df8f854961a5abb41089f34e76e998f836a53128fd9a07825bc0db0062a",
     "tools/bengali_lyrics.py": "ff8688b0a5697963e4824aefb45b2f8e593cadc696c4e3fb2caa2b6583a378be",
     "tools/bengali_training_data.py": "341afc0a2d531d09236f5add7421f381dba024fe94057c0cf2203cecbe11eb04",
     "tools/build_bengali.py": "a9f28f137bb47014c06932b71aedbd3c4aa588ee20fe7f8b2edea9aa53f08d0c",

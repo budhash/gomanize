@@ -367,6 +367,15 @@
             <span class="opt-text"><span class="opt-name">Keep medial schwa</span><span id="schwaHint" class="opt-hint">जनता → <code>janata</code></span></span></label>
         </div>
       </div>
+      <div id="bengaliStyles" class="opt-group" hidden>
+        <span class="label">Spelling style (Bengali)</span>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" data-flag="bnChh" autocomplete="off">
+            <span class="opt-text"><span class="opt-name">ছ as chh</span><span class="opt-hint">আছে → <code>achhe</code>, not ache</span></span></label>
+          <label class="opt"><input type="checkbox" data-flag="bnS" autocomplete="off">
+            <span class="opt-text"><span class="opt-name">স as s</span><span class="opt-hint">সোনার → <code>sonar</code>, not shonar</span></span></label>
+        </div>
+      </div>
       <div class="opt-group">
         <span class="label">Learned <span style="opacity:.6">(opt-in)</span></span>
         <div class="opts">
@@ -437,7 +446,7 @@ const g = await load();
 g.translit("नमस्ते दुनिया"); <span class="c">// "namaste duniya"</span>
 g.translit("আমি বাংলা", { language: "bengali" }); <span class="c">// "ami bangla"</span></pre>
 
-    <p>The toggles in the demo above are the CLI flags — <code>--long-vowels</code>, <code>--simple-nasals</code>, <code>--keep-medial-schwa</code>, <code>--schwa-model</code>, <code>--lexicon</code>, <code>--rerank</code>. Full reference in the <a href="https://github.com/budhash/gomanize" rel="noopener">README</a>.</p>
+    <p>The toggles in the demo above are the CLI flags — <code>--long-vowels</code>, <code>--simple-nasals</code>, <code>--keep-medial-schwa</code>, <code>--schwa-model</code>, <code>--lexicon</code>, <code>--rerank</code>, and for Bengali <code>--bn-chh</code>, <code>--bn-s</code>. Full reference in the <a href="https://github.com/budhash/gomanize" rel="noopener">README</a>.</p>
   </div>
 
   <footer>
@@ -458,7 +467,7 @@ g.translit("আমি বাংলা", { language: "bengali" }); <span class="c
 
       <h3>Accuracy</h3>
       <p>Hindi, on the curated Dakshina benchmark: <strong>86.2%</strong> exact (pure) and <strong>92.9%</strong> match-any-attested-variant, rising to <strong>94.8%</strong> with the re-ranker. On a 43-line lyrics set the character error rate is ≈ 0.049 (0.039 with the lexicon) — close to the ~0.054 human floor.</p>
-      <p>Bengali is <strong>experimental</strong>: on held-out Dakshina words, 58.7% match-any with rules and 64.76% with the vowel model. Its lyrics references are not yet reviewed.</p>
+      <p>Bengali is <strong>experimental</strong>: on held-out Dakshina words, 59.0% match-any with rules and 65.24% with the vowel model. It writes ছ as <code>ch</code> and স as <code>sh</code> by default; the spelling-style options switch either convention. Its lyrics references are not yet reviewed.</p>
 
       <h3>Privacy</h3>
       <p>Everything runs client-side in your browser via WebAssembly. No text is ever sent to a server.</p>
@@ -520,10 +529,13 @@ g.translit("আমি বাংলা", { language: "bengali" }); <span class="c
       ? "Experimental Bengali. The vowel model is recommended."
       : "Choose the language of your input.";
     document.getElementById("ruleTweaks").hidden = bn;
+    // The spelling styles are Bengali-only; the engine rejects them for Hindi.
+    document.getElementById("bengaliStyles").hidden = !bn;
+    if (!bn) for (const flag of ["bnChh", "bnS"]) document.querySelector(`input[data-flag="${flag}"]`).checked = false;
     // The re-ranker is Hindi-only; the engine rejects it for Bengali.
     document.getElementById("rerankOption").hidden = bn;
     if (bn) document.querySelector('input[data-flag="rerank"]').checked = false;
-    document.getElementById("optionsSummary").textContent = bn ? "options · learned models" : "options · rule tweaks & learned models";
+    document.getElementById("optionsSummary").textContent = bn ? "options · spelling style & learned models" : "options · rule tweaks & learned models";
     render();
   });
 

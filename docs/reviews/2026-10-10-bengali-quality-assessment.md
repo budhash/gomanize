@@ -246,10 +246,20 @@ the Hindi snapshot must not move.
    worksheet must record each reviewer's preference for স (`s`/`sh`), ছ
    (`ch`/`chh`) and register (o/a), with several accepted spellings per word, or
    the lyrics number measures convention, not correctness.
+   *Decided 2026-11-30* (T-0117) by the maintainer, without waiting for the
+   lyrics review: ছ `ch` by default, স `sh` by default with an opt-in `s` style,
+   inherent vowel `o` ([decision](2026-11-30-bengali-conventions-decision.md)).
 2. **স → `s`** (+161 dev / +1,416 train; strict +5.4 pts; minCER −20%). Hours.
    Risk: lyric readers expecting `sh`; ~20 `sh`-spelled English loans. Also removes
    the largest lexicon/rules inconsistency.
+   *Not adopted as the default* (T-0118 skipped); *shipped opt-in 2026-11-30*
+   (T-0128) as `SibilantS` / `--bn-s`, which retires `s-cluster` under the style.
+   Model profile on the current engine: dev 64.68% → 71.44%, test 65.24% → 71.16%
+   match-any ([record](2026-11-30-bengali-conventions.md)).
 3. **ছ → `ch`** (+26 dev / +187 train). Hours; decide with item 2.
+   *Done 2026-11-30* (T-0128) as the default, with `ChhAspirated` / `--bn-chh`
+   restoring `chh`. On the current engine: model +27 dev / +191 train / +12 test;
+   rules +25 dev / +144 train / +9 test.
 4. **Rule bundle:** -িত/-ৃত/-ূত keep; final ত after গ র হ ন শ ষ; loan-coda
    delete table; C+ও; ya-phala after sibilants → `y`; ba-phala after শ/স → `w` and
    দ্ব → `db` (keep or drop `bph` on its own ablation). +54 dev / +525 train on top

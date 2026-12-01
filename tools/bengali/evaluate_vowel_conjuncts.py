@@ -8,6 +8,11 @@ match-any > 0 and macro minimum CER is not worse. Wins and losses are split by
 words newly eligible and words eligible before. Dakshina dev is confirmation
 only (model match-any must rise, minCER must not worsen); test and BanglaTLit
 are reported after it. Aksharantar is not run. Nothing here fits or tunes.
+
+History since 2026-11-30: the T-0128 ছ → ch default moved every profile, so the
+record is superseded by docs/reviews/2026-11-30-bengali-conventions.json. Its
+train selection still reproduces with disable=PRE_T0128 (the new default rule
+off), which tools/bengali_profiles_test.py asserts.
 """
 import argparse
 import json
@@ -74,9 +79,13 @@ def unchanged_rules_profiles(before, after, split):
         raise ValueError(f'rules-only output changed on {split}')
 
 
-def train_section():
+# Rules to disable to reproduce this record after T-0128 (ছ rendered chh).
+PRE_T0128 = ('consonant.bengali.ch',)
+
+
+def train_section(disable=()):
     rows = references('train')
-    before, after = predict(rows, tags=SIMPLE_V1), predict(rows)
+    before, after = predict(rows, disable, tags=SIMPLE_V1), predict(rows, disable)
     unchanged_rules_profiles(before, after, 'train')
     model_before = strict(rows, before, MODEL)
     model_after = strict(rows, after, MODEL)

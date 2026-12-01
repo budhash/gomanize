@@ -27,8 +27,11 @@ CI reconstructs both the data and provenance byte-for-byte from pinned inputs.
 known words use attested spelling, unknown words use the requested rule/model
 pipeline. The default configuration remains rules-only.
 
-The lexicon is **default-style only**. Any of `InherentVowelA`, `LongVowels`,
-`SimpleNasals`, or `KeepMedialSchwa` bypasses lookup. The option-aware provider's
+The lexicon is **default-style only**. Any of `InherentVowelA`, `ChhAspirated`,
+`SibilantS`, `LongVowels`, `SimpleNasals`, or `KeepMedialSchwa` bypasses lookup.
+Entries are attested spellings and are never restyled: since T-0128 the rules
+write ছ as `ch` by default, and 21 of the 139 entries containing ছ spell it `chh`
+([conventions record](../../docs/reviews/2026-11-30-bengali-conventions.md)). The option-aware provider's
 miss goes directly to the pipeline, never to an older style-unaware lookup.
 Debug behavior matches Hindi's existing contract: a hit short-circuits and
 returns nil rule-debug information.

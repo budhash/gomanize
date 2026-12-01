@@ -5,6 +5,12 @@
 > [JSON](2026-10-14-bengali-rule-bundle.json) are history and are no longer
 > recomputed. The rules-only figures are unchanged. `make test-bengali-profiles`
 > now asserts the [vowel-conjunct record](2026-10-21-bengali-vowel-conjuncts.md).
+>
+> **Rules-only figures moved 2026-11-30 (T-0128, ছ → `ch`).** The B1 train
+> ablation below still reproduces with `consonant.bengali.ch` disabled; on the
+> shipped engine `ito` is 277 / 27 (+250, was +248) and `osuf` 81 / 7 (+74, was
+> +71), the other rules are unchanged, and every rule still passes the criterion.
+> The [conventions record](2026-11-30-bengali-conventions.md) is now asserted.
 
 **Status:** shipped (experimental Bengali). Item 4 of the
 [quality assessment](2026-10-10-bengali-quality-assessment.md) plan, without the

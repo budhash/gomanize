@@ -124,6 +124,16 @@ type Options struct {
 	// It has no effect on Hindi output; language support for other styles is
 	// independent of this option (it is not a full academic scheme).
 	InherentVowelA bool
+	// ChhAspirated renders Bengali ছ as "chh" (আছে → achhe) instead of the
+	// default "ch" (ache): the default rule consonant.bengali.ch declines.
+	// Bengali only: the public API rejects it for other languages, and the
+	// Hindi engine never reads it. Like any style option, it bypasses the
+	// default-style-only Bengali lexicon (see DefaultStyle).
+	ChhAspirated bool
+	// SibilantS renders Bengali স as "s" everywhere (সোনার → sonar) instead of
+	// the default "sh" (shonar); the default's s-cluster special case is
+	// outranked. শ and ষ are unchanged. Bengali only, as for ChhAspirated.
+	SibilantS bool
 	// LongVowels outputs "aa" for all ā (aa-matra) positions.
 	LongVowels bool
 	// SimpleNasals uses simplified nasal endings (करें→karen instead of karein).

@@ -154,3 +154,42 @@ func TestCLIBengaliModes(t *testing.T) {
 		t.Fatalf("rule override: %q %q %v", out, stderr, err)
 	}
 }
+
+// The Bengali spelling styles (T-0128) reach the engine, match the API, are
+// listed under their flag names, and are rejected for Hindi.
+func TestCLIBengaliStyleFlags(t *testing.T) {
+	text := "আছে সোনার"
+	for _, tc := range []struct {
+		flags []string
+		opts  gomanize.Options
+		want  string
+	}{
+		{nil, gomanize.Options{}, "ache shonar"},
+		{[]string{"--bn-chh"}, gomanize.Options{ChhAspirated: true}, "achhe shonar"},
+		{[]string{"--bn-s"}, gomanize.Options{SibilantS: true}, "ache sonar"},
+		{[]string{"--bn-chh", "--bn-s", "--schwa-model", "--lexicon"}, gomanize.Options{ChhAspirated: true, SibilantS: true, SchwaModel: true, Lexicon: true}, "achhe sonar"},
+	} {
+		g, err := gomanize.NewWithOptions("bengali", tc.opts)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if api := g.Translit(text); api != tc.want {
+			t.Fatalf("API %v: %q, want %q", tc.flags, api, tc.want)
+		}
+		args := append(append([]string{"--language=bengali"}, tc.flags...), text)
+		if got, stderr, err := cli(t, "", args...); err != nil || stderr != "" || got != tc.want+"\n" {
+			t.Fatalf("%v: %q %q %v", args, got, stderr, err)
+		}
+	}
+	for _, flag := range []string{"--bn-chh", "--bn-s"} {
+		for _, args := range [][]string{{flag, "गाना"}, {"--language=hindi", flag, "गाना"}} {
+			if out, stderr, err := cli(t, "", args...); err == nil || out != "" || !strings.Contains(stderr, "Bengali-only style") {
+				t.Fatalf("%v: %q %q %v", args, out, stderr, err)
+			}
+		}
+	}
+	out, stderr, err := cli(t, "", "--language=bengali", "--list-rules", "consonant.bengali.*")
+	if err != nil || stderr != "" || !strings.Contains(out, "[disabled by --bn-chh]") || !strings.Contains(out, "[needs --bn-s]") {
+		t.Fatalf("list-rules: %q %q %v", out, stderr, err)
+	}
+}

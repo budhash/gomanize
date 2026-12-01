@@ -1,5 +1,13 @@
 # Bengali vowel model on conjunct-bearing words (T-0121, 2026-10-21)
 
+> **Superseded 2026-11-30 as the asserted profile record** by the
+> [conventions record](2026-11-30-bengali-conventions.md) (T-0128: ছ → `ch` by
+> default), which moved every profile; the figures below are history. Its "after"
+> profiles equal the new record's "before" (the engine with
+> `consonant.bengali.ch` disabled), and `tools/bengali_profiles_test.py` still
+> recomputes this record's train selection that way. The held-out and BanglaTLit
+> sections are checked statically through that equality, not recomputed here.
+
 **Status:** shipped (experimental Bengali). Plan item 6 of the
 [quality assessment](2026-10-10-bengali-quality-assessment.md), run as
 [preregistered](2026-10-21-bengali-vowel-conjuncts-prereg.md) with the six

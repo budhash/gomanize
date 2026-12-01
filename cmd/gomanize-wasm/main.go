@@ -7,8 +7,9 @@
 //
 // where options contains boolean flags (see webdemo.FlagNames) and an optional
 // language: "hindi" (default) or "bengali". Invalid languages, and options the
-// language does not support (rerank with bengali; see gomanize.ValidateOptions),
-// return a JS Error which the npm wrapper throws. The engine
+// language does not support (rerank with bengali; the Bengali-only bnChh and bnS
+// styles with hindi; see gomanize.ValidateOptions), return a JS Error which the
+// npm wrapper throws. The engine
 // and all its embedded models are compiled in via go:embed, so the page needs
 // no network calls beyond fetching the .wasm itself.
 //
