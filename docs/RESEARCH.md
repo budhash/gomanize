@@ -301,13 +301,38 @@ use: 63.08% → 63.60%, minCER 0.0748 → 0.0727. Test was reported once.
 
 [Record](reviews/2026-10-21-bengali-vowel-conjuncts.md).
 
+#### Spelling conventions (T-0128, 2026-11-30)
+
+A [maintainer decision](reviews/2026-11-30-bengali-conventions-decision.md), not a
+selection on any split: ছ is written `ch` by default (was `chh`; rule
+`consonant.bengali.ch`), স stays `sh`, and the inherent vowel stays `o`. Two
+opt-in styles, `ChhAspirated` (`--bn-chh`) and `SibilantS` (`--bn-s`, rule
+`consonant.bengali.s-style`, which outranks `s-cluster`), select the other
+conventions; they bypass the lexicon and are rejected for Hindi.
+
+- Test, default ছ `ch`: rules **58.68% → 59.04%** match-any (strict 33.12% →
+  33.28%, minCER 0.0837 → 0.0828); model **64.76% → 65.24%** (strict 37.52% →
+  37.96%, minCER 0.0703 → 0.0694). Dev (its eighth Bengali use, a report only):
+  rules 56.20% → 57.20%, model 63.60% → 64.68%. Train model +191 net (215 / 24).
+- BanglaTLit sentence CER improved for all four profiles (model 0.3094 → 0.3034).
+- Opt-in `s` style, model profile: train 70.00%, dev 71.44%, test **71.16%**
+  match-any (+148 test words over the default). The `chh` style reproduces the
+  pre-T-0128 lexicon-free outputs.
+- 21 of the lexicon's 139 entries containing ছ spell it `chh` and now disagree
+  with the rules' default; the lexicon is attested and is not restyled.
+- Lyrics draft agreement fell (model 58 → 52 exact lines), because the drafts
+  use `sh` and `chh`: it measures the convention change, not quality.
+
+[Record](reviews/2026-11-30-bengali-conventions.md).
+
 #### B3 lyrics pilot (2026-10-05)
 
 A source-pinned pilot now covers 82 lines (71 unique) from the first four songs
 of Tagore's 1913 *Gitanjali*. Its Roman references were drafted by the assistant
-before prediction and are **unreviewed, not gold**. The vowel model has 58 exact
-draft agreements and macro line CER 0.015461 after the conjunct retrain. It had
-55 and 0.016324 after the rule bundle, and 52 and 0.017664 before that; the
+before prediction and are **unreviewed, not gold**. The vowel model has 52 exact
+draft agreements and macro line CER 0.018427 after the T-0128 ছ → `ch` default;
+the drafts write `chh`, so this fall measures the convention, not quality. It had
+58 and 0.015461 after the conjunct retrain, 55 and 0.016324 after the rule bundle, and 52 and 0.017664 before that; the
 since-retired selector had 52 and 0.017013. These are provisional
 reference-agreement measurements, not a validated accuracy claim. The lexicon
 reduces agreement on this sample. Training overlap is substantial: 142/213

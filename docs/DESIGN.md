@@ -196,6 +196,18 @@ Measured and intentional (each backed by a decision record):
 गाना→*gana* / संगीत→*sangit* (vowel-length rules measured net-negative). The
 `--keep-medial-schwa` flag restores janata-style output.
 
+**Bengali conventions** (a [maintainer decision](reviews/2026-11-30-bengali-conventions-decision.md),
+T-0128; not selected on data): ছ→*ch* (আছে *ache*; Dakshina votes favour `ch`),
+স→*sh* (সোনার *shonar*, while Dakshina votes favour `s`; the `s-cluster` rule
+writes `s` only before some cluster members, স্তর *stor*), শ/ষ→*sh*, and inherent
+অ→*o*. Opt-in styles give the other convention: `ChhAspirated` (`--bn-chh`, rule
+`consonant.bengali.ch` declines) and `SibilantS` (`--bn-s`, rule
+`consonant.bengali.s-style`, which outranks `s-cluster`); `InherentVowelA` (Go
+API only) gives `a`. Styles are non-default, so the lexicon is bypassed and an
+attested spelling in the other convention never overrides them; the public API
+rejects the two Bengali styles for Hindi
+([record](reviews/2026-11-30-bengali-conventions.md)).
+
 ## 4. Learned components (all embedded, zero runtime dependencies, opt-in)
 
 | Component | Artifact | Integration | Measured value |
@@ -203,7 +215,7 @@ Measured and intentional (each backed by a decision record):
 | Schwa classifier (`--schwa-model`) | CART tree, 34 KB JSON (`lang/hindi/schwa_tree.json`) | `schwa.model.predict` rule (Language:90, Exclusive) takes over inherent-schwa decisions | 90.67% per-schwa held-out; ties/beats the 8 hand rules word-level |
 | Lexicon (`--lexicon`) | 8,367-entry TSV, ~204 KB (`lang/hindi/lexicon.tsv`) | `core.LexiconProvider` pre-pipeline short-circuit; lossless OOV fallthrough | 71.7% token coverage; COMI-LINGUA +6.7 pts, AK-NEI +7.8 pts, lyrics CER 0.0492→0.0394 |
 | Re-ranker (`--rerank`) | Char 4-gram LM, 31K grams, 224 KB (`lang/hindi/roman_ngrams.tsv`) | `core.Reranker`: scores {default rules, schwa-model} outputs, stupid backoff, per-char normalized; ties keep the default | Held-out 69.3→70.7%, curated match-any 92.9→94.8%, lyrics CER 0.0492→0.0476 |
-| Bengali vowel model (`SchwaModel`; the recommended Bengali profile) | Three-class CART tree (`lang/bengali/vowel_tree.json`), Google pronunciation lexicon train partition | `schwa.bengali.model` rule (Language:70) on words in the shared inventory (`lang/bengali/vowel_inventory.json`): simple words and, since T-0121, halant clusters of up to three inventory consonants (reph, phalas, ক্ষ; not জ্ঞ), deciding each slot not owned by a higher-priority rule; ineligible words keep B1 rules | Held-out match-any 56.52→62.76% (64.60% with the rule bundle, 64.76% after the conjunct retrain; [record](reviews/2026-10-21-bengali-vowel-conjuncts.md)) |
+| Bengali vowel model (`SchwaModel`; the recommended Bengali profile) | Three-class CART tree (`lang/bengali/vowel_tree.json`), Google pronunciation lexicon train partition | `schwa.bengali.model` rule (Language:70) on words in the shared inventory (`lang/bengali/vowel_inventory.json`): simple words and, since T-0121, halant clusters of up to three inventory consonants (reph, phalas, ক্ষ; not জ্ঞ), deciding each slot not owned by a higher-priority rule; ineligible words keep B1 rules | Held-out match-any 56.52→62.76% (64.60% with the rule bundle, 64.76% after the conjunct retrain, 65.24% with the ছ `ch` default; [record](reviews/2026-11-30-bengali-conventions.md)) |
 | Bengali lexicon (`Lexicon`) | 8,976-entry TSV (`lang/bengali/lexicon.tsv`), Dakshina train | `OptionsLexiconProvider`; default style only | Zero held-out coverage by construction; helps known words |
 
 Design constraints that shaped them:
@@ -223,16 +235,19 @@ Design constraints that shaped them:
 ## 5. What is implemented
 
 - Languages: **hindi** and experimental **bengali**; one scheme (**colloquial**).
-- Options: `InherentVowelA` (Go API only), `LongVowels`, `SimpleNasals`,
+- Options: `InherentVowelA` (Go API only), `ChhAspirated` and `SibilantS`
+  (Bengali only; rejected for Hindi), `LongVowels`, `SimpleNasals`,
   `KeepMedialSchwa`, `SchwaModel`, `Lexicon`, `Rerank`, `Debug`
-- CLI: `--language`, all options except `InherentVowelA` as flags, plus
+- CLI: `--language`, all options except `InherentVowelA` as flags
+  (`ChhAspirated` is `--bn-chh`, `SibilantS` is `--bn-s`), plus
   `--input=FILE` / `--test=FILE` / `--diff` / `--list-rules` / `--disable-rule` /
   `--enable-rule` / `--debug` / `--version`
 - Public API: `New(lang)`, `NewWithOptions(lang, opts, engineOpts...)`,
   `ValidateOptions(lang, opts)`,
   `Translit(text)`, `TranslitDebug(word)` (single word; no sentence splitting),
   rule management via `ListRules/DisableRule/EnableRule`
-- Frontends: WASM/npm (`{ language, ...flags }`) and the web demo
+- Frontends: WASM/npm (`{ language, ...flags }`; the Bengali styles are `bnChh`
+  and `bnS`) and the web demo
 - Evaluation: accuracy, parser-QA and Bengali gate/record suites run by `make ci`
 
 ## 6. Future directions

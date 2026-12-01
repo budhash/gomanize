@@ -74,6 +74,8 @@ gomanize < lyrics.txt                           # stdin/pipe also works
 | `--schwa-model` | Learned schwa classifier (Bengali: three-class vowel model) | जनता → janta |
 | `--lexicon` | Attested spellings for known words (8,367 Hindi / 8,976 Bengali) | अंकल → uncle |
 | `--rerank` | Pick the best candidate with a character LM (Hindi only; an error with Bengali) | see Accuracy below |
+| `--bn-chh` | Bengali only: ছ as `chh` instead of the default `ch` (an error with Hindi) | আছে → achhe |
+| `--bn-s` | Bengali only: স as `s` everywhere instead of `sh` (an error with Hindi) | সোনার → sonar |
 | `--list-rules`, `--debug` | Inspect and trace the rule engine | |
 
 ### Library (Go)
@@ -105,7 +107,8 @@ g.translit("गाना", { longVowels: true }); // "gaanaa"
 ```
 
 The same flags are accepted as options (`longVowels`, `simpleNasals`,
-`keepMedialSchwa`, `schwaModel`, `lexicon`, `rerank`).
+`keepMedialSchwa`, `schwaModel`, `lexicon`, `rerank`, and the Bengali-only
+`bnChh`, `bnS`).
 
 ## Accuracy (Hindi)
 
@@ -167,13 +170,13 @@ phalas, positional conjuncts, final-cluster vowels, and হও/হওয়া h
 B0 symbols and Unicode aliases, plus a train-selected rule bundle (participle
 -িত, final ত, loan codas, final ও, ya-phala after sibilants; see the
 [rule-bundle record](docs/reviews/2026-10-14-bengali-rule-bundle.md)). It reaches
-58.68% match-any on the held-out Dakshina word set; pronunciation ambiguities remain. The CLI accepts `--language=bengali` (or
+59.04% match-any on the held-out Dakshina word set; pronunciation ambiguities remain. The CLI accepts `--language=bengali` (or
 `--language bengali`); omitting it preserves Hindi. npm accepts `{ language: "bengali" }`, and the browser has an explicit language
 selector. Both continue to default to Hindi. See the [B1 results and
 limitations](docs/reviews/2026-10-04-bengali-b1-results.md).
 
 `SchwaModel: true` enables the [vowel model](docs/reviews/2026-10-04-bengali-b2-vowels.md),
-which raises held-out match-any to 64.76%. Since T-0121 it also decides words
+which raises held-out match-any to 65.24%. Since T-0121 it also decides words
 with halant clusters such as reph, phalas and ক্ষ. That raises its coverage to
 70% of held-out words, but only +4 test words of accuracy: newly covered words
 improved (54.0% → 56.4%), previously covered words fell (68.9% → 67.5%), and
@@ -184,14 +187,25 @@ lexicon so the requested style is preserved. See the [lexicon evaluation](docs/r
 The vowel model (`SchwaModel: true`, `--schwa-model`) is the recommended Bengali
 profile.
 
+**Spelling conventions** (a [maintainer decision](docs/reviews/2026-11-30-bengali-conventions-decision.md),
+not a selection on held-out data): ছ is written `ch` (আছে `ache`) and স is written
+`sh` (সোনার `shonar`); the inherent vowel is `o`. Two opt-in styles select the
+other convention: `ChhAspirated` (`--bn-chh`, npm `bnChh`) writes ছ as `chh`, and
+`SibilantS` (`--bn-s`, npm `bnS`) writes স as `s` everywhere (শ and ষ stay `sh`).
+Like other styles they bypass the lexicon, and with Hindi they are an error.
+The ছ default moved held-out match-any by +9 test words (rules) and +12 (model).
+The `s` style scores 71.16% held-out match-any with the vowel model, against 65.24%
+for the default; that gain is available opt-in, not by default
+([conventions record](docs/reviews/2026-11-30-bengali-conventions.md)).
+
 `Rerank` is Hindi-only: with Bengali, `NewWithOptions`, the CLI, npm and WASM
 return an error. The experimental Bengali native selector (+0.28 points
 held-out) was retired on 2026-10-13; see the
 [quality assessment](docs/reviews/2026-10-10-bengali-quality-assessment.md).
 
 Held-out Dakshina (2,500 words), rules / vowel model:
-match-any 58.68% / 64.76%, strict top-1 33.12% / 37.52%,
-mean minCER 0.0837 / 0.0703. Bengali references average about 3.7
+match-any 59.04% / 65.24%, strict top-1 33.28% / 37.96%,
+mean minCER 0.0828 / 0.0694. Bengali references average about 3.7
 variants per held-out word (Hindi: 1.8), which inflates match-any
 relative to Hindi, and Aksharantar contains the Dakshina test vocabulary, so its
 gains are not independent confirmation.
@@ -213,10 +227,11 @@ gomanize --language=bengali --list-rules
 
 Language selection also applies to `--test`, `--debug`, and rule overrides.
 Only `hindi` and `bengali` are accepted (case-insensitive); unsupported or empty
-languages fail with a nonzero exit, as does `--rerank` with Bengali. Hindi
-style flags do not implement Bengali rendering styles; supplying them bypasses
-Bengali lexicon lookup. The browser hides those Hindi style controls and the
-re-ranker while Bengali is selected.
+languages fail with a nonzero exit, as do `--rerank` with Bengali and
+`--bn-chh`/`--bn-s` with Hindi. Hindi style flags do not implement Bengali
+rendering styles; supplying them bypasses Bengali lexicon lookup. The browser
+hides those Hindi style controls and the re-ranker while Bengali is selected,
+and shows the Bengali spelling-style controls only for Bengali.
 
 ```js
 const g = await load();
