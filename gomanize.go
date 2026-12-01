@@ -142,7 +142,8 @@ func NewWithOptions(language string, opts Options, engineOpts ...EngineOption) (
 
 // SetOptions updates the options for this instance. It does not validate
 // opts: the engine ignores Rerank for a language without a reranker
-// (Bengali), and Hindi ignores the Bengali-only ChhAspirated and SibilantS. Callers that accept untrusted options should check them with
+// (Bengali), and Hindi ignores the Bengali-only ChhAspirated and SibilantS.
+// Callers that accept untrusted options should check them with
 // ValidateOptions first.
 func (g *Gomanize) SetOptions(opts Options) {
 	g.options = opts

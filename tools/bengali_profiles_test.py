@@ -17,10 +17,9 @@ from pathlib import Path
 import sys
 import unittest
 sys.path.insert(0, str(Path(__file__).parent/'bengali'))
-from bengali_training_data import ROOT, DAK_SHA
+from bengali_training_data import ROOT, DAK_SHA, sha
 import evaluate_conventions as conventions
 import evaluate_vowel_conjuncts as conjuncts
-import profiles
 
 RECORD = ROOT/'docs/reviews/2026-11-30-bengali-conventions.json'
 CONJUNCTS = ROOT/'docs/reviews/2026-10-21-bengali-vowel-conjuncts.json'
@@ -67,6 +66,11 @@ class BengaliProfilesTest(unittest.TestCase):
         # The T-0121 selection, paired against the previous simple-word model,
         # still reproduces with the pre-T-0128 ছ rendering.
         old = json.loads(CONJUNCTS.read_text())
+        # The previous simple-word tree is the selection baseline; keep it pinned.
+        v1 = 'lang/bengali/testdata/vowel_tree_simple_v1.json'
+        self.assertEqual(old['inputs_sha256'][v1], sha((ROOT/v1).read_bytes()))
+        self.assertEqual(old['criterion'], conjuncts.CRITERION)
+        self.assertTrue(old['Dakshina']['train']['ships'])
         self.assert_close(json.loads(json.dumps(conjuncts.train_section(conjuncts.PRE_T0128))),
                           old['Dakshina']['train'], 'train')
 

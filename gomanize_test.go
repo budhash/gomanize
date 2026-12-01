@@ -91,6 +91,20 @@ func TestPublicAPISurface(t *testing.T) {
 	}
 	g.SetOptions(NewOptions())
 
+	// SetOptions is unvalidated: Hindi ignores the Bengali-only styles.
+	styled := NewOptions()
+	styled.ChhAspirated, styled.SibilantS = true, true
+	g.SetOptions(styled)
+	for _, word := range []string{"सोना", "छात्र", "नमस्ते"} {
+		g.SetOptions(NewOptions())
+		want := g.Translit(word)
+		g.SetOptions(styled)
+		if got := g.Translit(word); got != want {
+			t.Errorf("Hindi %s with Bengali styles = %q, want %q", word, got, want)
+		}
+	}
+	g.SetOptions(NewOptions())
+
 	// TranslitDebug returns output and traces for a plain word.
 	out, dbg := g.TranslitDebug("नमस्ते")
 	if out != "namaste" {

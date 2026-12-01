@@ -94,7 +94,7 @@ func TestB1RulesOwnTheirUnits(t *testing.T) {
 	// NewRuleEngine also rejects all composed priority ties, including disabled rules.
 	_ = core.NewRuleEngine(RuleCatalog().AllRules())
 	for _, r := range RuleCatalog().AllRules() {
-		for _, input := range []string{"অন্ত", "মোহ", "দুঃখ", "ক্ষতি", "কক্ষ", "জ্ঞান", "বিজ্ঞ", "চিহ্ন", "ফল", "স্তর", "স্বামী", "ব্যবহার", "মধ্য", "হও", "হওয়া", "চিহ্নিত", "গত", "পেইন্ট", "এখনও", "কও", "দৃশ্যের", "শ্যাম", "আছে", "ইচ্ছা", "সোনার", "স্বামী"} {
+		for _, input := range []string{"অন্ত", "মোহ", "দুঃখ", "ক্ষতি", "কক্ষ", "জ্ঞান", "বিজ্ঞ", "চিহ্ন", "ফল", "স্তর", "স্বামী", "ব্যবহার", "মধ্য", "হও", "হওয়া", "চিহ্নিত", "গত", "পেইন্ট", "এখনও", "কও", "দৃশ্যের", "শ্যাম", "আছে", "ইচ্ছা", "সোনার"} {
 			w := brahmic.NewParser(Bengali{}.ScriptConfig()).Parse(input, Symbols)
 			w.Options.InherentVowelA = true
 			w.Options.SchwaModel = true

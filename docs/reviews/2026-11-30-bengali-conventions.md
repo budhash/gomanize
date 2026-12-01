@@ -129,8 +129,9 @@ once.
 | `chh` | Test | B1 | 828 (33.12%) | 1,467 (58.68%) | 0.08368 | 1 / 10 / −9 | 51 |
 | `chh` | Test | Model | 938 (37.52%) | 1,619 (64.76%) | 0.07029 | 3 / 15 / −12 | 51 |
 
-- The `chh` style is exactly the pre-T-0128 rendering for the lexicon-free
-  profiles (asserted).
+- The `chh` style reproduces the pre-T-0128 rendering for the lexicon-free
+  profiles. The test asserts equal scores; per-word identity was checked once
+  in review (0 differing outputs on train, B1 and model).
 - The `s` style keeps the gain the assessment measured (+161 dev then; +169 now,
   on the current engine). The decision keeps `sh` as the default, so this gain is
   available opt-in only.

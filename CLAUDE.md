@@ -173,7 +173,7 @@ retrain is +4 test words, trades previously covered words for new ones, and is
 slightly worse on BanglaTLit). Both include the T-0128 conventions (2026-11-30;
 maintainer decision, not selected on data): ছ → `ch` by default (rules 58.68% →
 59.04%, model 64.76% → 65.24%), স stays `sh`, and opt-in styles `--bn-chh`
-(`ChhAspirated`) and `--bn-s` (`SibilantS`; model 71.16% held-out), both
+(`ChhAspirated`) and `--bn-s` (`SibilantS`; opt-in, report-only: model 71.16% held-out), both
 rejected for Hindi
 ([record](docs/reviews/2026-11-30-bengali-conventions.md)). The
 native selector was retired 2026-10-13

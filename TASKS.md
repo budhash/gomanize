@@ -43,7 +43,7 @@ Tags: `@deps=` `@rel=` `@branch=` `@pr=` `@issue=` `@tags=` `@effort=` `@system=
   - [x] (T-0004) [P2] [done] Pre-commit parity: no-commit-to-branch + large-file/whitespace guards @done=2026-09-04
 
 - [ ] (F-0013) [P2] [todo] Bengali keel follow-ups (docs/reviews/2026-10-07-bengali-keel.md) @tags=keel @shadow
-  - [ ] (T-0128) [P2] [doing] Bengali conventions per T-0117 decision: ছ -> ch by default (opt-in chh style), স stays sh by default (opt-in s style); Go/CLI/npm/web flags, lexicon bypass, deliberate pin update @tags=quality-review,linguistics
+  - [x] (T-0128) [P2] [done] Bengali conventions per T-0117 decision: ছ -> ch by default (opt-in chh style), স stays sh by default (opt-in s style); Go/CLI/npm/web flags, lexicon bypass, deliberate pin update @tags=quality-review,linguistics @done=2026-11-30
 - [ ] (F-0011) [P2] [todo] Bengali (Bangla) support @shadow
   - [x] (T-0050) [P2] [done] Part A: generalize Brahmic layer (ScriptProfile config + SchwaRom); zero Hindi regression + golden snapshot @done=2026-10-04 @tags=as-built-SchwaQuality
   - [ ] (T-0058) [P2] [todo] A.2: measure second-unit cccc-final index correction against attested Hindi data; review per-input snapshot deltas separately @deps=T-0050
@@ -65,7 +65,7 @@ Tags: `@deps=` `@rel=` `@branch=` `@pr=` `@issue=` `@tags=` `@effort=` `@system=
   - [x] (T-0069) [P2] [done] Expose Bengali in CLI with explicit language selection and Hindi-default compatibility @deps=T-0067 @branch=feature/bengali-cli @done=2026-10-05 @pr=125
   - [x] (T-0070) [P2] [done] Expose Bengali through npm/WASM and browser language selection with Hindi defaults @deps=T-0069 @branch=feature/bengali-web-npm @done=2026-10-05 @pr=126
   - [x] (T-0109) [P2] [done] Retrain after excluding variant spellings of held-out words (partitions schema 2) @tags=data @done=2026-10-09 @pr=127
-  - [x] (T-0117) [P2] [done] Lyrics review worksheet: record each reviewer's স (s/sh), ছ (ch/chh) and o/a register preference, with several accepted spellings per word @tags=quality-review,eval,needs-maintainer @done=2026-11-30
+  - [x] (T-0117) [P2] [done] Lyrics review worksheet: record each reviewer's স (s/sh), ছ (ch/chh) and o/a register preference, with several accepted spellings per word @done=2026-11-30 @tags=quality-review,eval,closed-by-convention-decision @rel=T-0068,T-0128
   - [x] (T-0119) [P2] [done] Bengali rule bundle: keep -িত/-ৃত/-ূত and final ত after গ র হ ন শ ষ; loan-coda delete table; C+ও; ya-phala after sibilants -> y; ba-phala after শ/স -> w, দ্ব -> db @tags=quality-review,linguistics @branch=feature/bengali-rule-bundle @done=2026-10-18
   - [x] (T-0120) [P2] [done] Bengali suffix-boundary deletion: drop stem-final inherent vowel before a train-derived suffix table (কে টি গুলো তে দের ...) @tags=quality-review,linguistics @done=2026-10-20
   - [x] (T-0121) [P2] [done] Extend the Bengali vowel model to conjunct-bearing words (align halant clusters; one shared eligibility inventory for model, trainer and selector) @tags=quality-review,model @done=2026-10-21
