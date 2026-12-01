@@ -105,7 +105,7 @@ went with the Bengali native selector, retired 2026-10-13.)
 - **Embedding a neural model.** It would erase the zero-dependency, embeddable
   identity that makes this engine distinct, to chase a ceiling that is mostly
   convention variance rather than error.
-  A pure-Go model of a few thousand weights (no runtime dependency) is a narrower
+  A pure-Go model of at most 50K weights (no runtime dependency) is a narrower
   question, discussed in the
   [compiled-tables design note](reviews/2026-11-30-compiled-tables-design.md);
   it would still need an explicit decision before promotion.

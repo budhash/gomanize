@@ -20,12 +20,12 @@ gomanize already has this shape at small scale.
 | Paper | gomanize today |
 |---|---|
 | LLM-written compiler of corpus → frozen tables | Hand- and LLM-written rules and symbol tables; the Hindi 4-gram table (229 KB); the attested lexicons |
-| Small trained network on top | CART trees: Hindi schwa (34 KB) and Bengali vowel (76 KB), 8 local features each |
+| Small trained network on top | CART trees: Hindi schwa (34 KB, 6 local features) and Bengali vowel (76 KB, 8 local features) |
 | Editable plain-data records | The lexicon and override lists |
 
 The missing piece is a **learned model that reads compiled tables**. The
-Bengali vowel tree sees eight local features: the consonant, ±2 runes,
-first/last, length and position. T-0121 showed one shared tree trading accuracy
+Bengali vowel tree sees eight local features: the consonant, one rune
+before and two after, first/last, length and position. T-0121 showed one shared tree trading accuracy
 between the two kinds of words it covers: newly eligible test words went from
 54.0% to 56.4%, while previously eligible words fell from 68.9% to 67.5%.
 Statistics a tree cannot see may fix that, such as how a cluster, ending or
@@ -44,15 +44,17 @@ suffix behaves across the whole training vocabulary.
    tables as an embedded TSV or a generated Go file with a provenance hash, the
    same way the trees are stored.
 2. **Tiny model.** Inputs are the table look-ups (log-count ratios per class)
-   plus embeddings of the existing eight features. One hidden layer, 32–64
-   units, three outputs (absent / `o`-default / raised), roughly 5–50K
-   parameters. Inference is about 50 lines of plain Go with weights in a
+   plus embeddings of the existing eight features. Log-count ratios are
+   precomputed offline, so inference needs no `math.Exp` or `math.Log`. One hidden layer, 32–64
+   units, three outputs (absent / `o`-default / raised), with a hard ceiling
+   of 50K parameters (smaller is better). Inference is about 50 lines of plain Go with weights in a
    generated `.go` file. It adds no runtime dependency, so the module stays
    pure Go and WASM-safe.
 3. **Edit layer: the lexicon, unchanged.** Attested spellings still win first.
 
 Precedence, eligibility (the shared inventory) and the rules-only path stay as
-they are. The model only replaces `predictVowel`.
+they are. The model replaces the `vowelFeatures` + `predictVowel` pair inside
+`vowelModelDecision`, because it needs wider context than the feature map.
 
 ## Things to get right
 
@@ -60,15 +62,28 @@ they are. The model only replaces `predictVowel`.
   - The Go spec lets the compiler fuse `x*y+z` into one FMA. gc does this on
     arm64, and on amd64 only with `GOAMD64=v3`. Outputs must be identical on
     the CI host (amd64), on developer Macs (arm64) and in WASM.
-  - So inference uses explicit `float32(...)` rounding on every product (or
-    integer arithmetic) and a fixed summation order.
-  - A test runs a frozen digest of outputs on every platform CI builds.
+  - Inference therefore wraps every product in an explicit conversion to its
+    own type (`float32(x*y)`) or uses integer arithmetic, with a fixed
+    summation order. A temporary variable does not stop fusion; the spec
+    allows `t = x*y; r = t + z` to fuse. It calls no `math.Exp` or `math.Log`,
+    which use assembly on some architectures and pure Go on others, and it
+    picks the class by argmax of the logits.
+  - A frozen digest of outputs is tested on amd64 (CI) and WASM (npm-test).
+    CI has no arm64 runner, and arm64 is the platform that fuses by default.
+    Promotion therefore also needs an arm64 CI job (e.g. `ubuntu-24.04-arm`
+    or `macos-latest`) running the digest test.
 - **The "no neural model" stance.** [ROADMAP](../ROADMAP.md) lists "embedding a
   neural model" under *what to avoid*, to keep the engine dependency-free and
-  embeddable. A pure-Go model of a few thousand weights keeps both properties.
-  Even so, this is a change of stance and needs an explicit maintainer decision
-  before promotion, not only a passing benchmark.
-- **Memory-matched baselines** (the HN critique). The spike must separate where
+  embeddable, and because the remaining ceiling is "mostly convention variance
+  rather than error". A pure-Go model of at most 50K weights keeps the first
+  two properties. On the third: the target here is the per-slot vowel class,
+  which the Google lexicon labels from pronunciation, not from a romanization
+  convention. The spike therefore reports Google-label slot accuracy as well
+  as Dakshina match-any. If only the convention-bound metric moves, that
+  supports the ROADMAP's concern. Either way this is a change of stance. It
+  needs an explicit maintainer decision before promotion, not only a passing
+  benchmark.
+- **Memory-matched baselines** (raised in the Hacker News discussion of the paper). The spike must separate where
   any gain comes from. It compares:
   - (a) the current tree;
   - (b) a tree with the new table features;
@@ -77,26 +92,39 @@ they are. The model only replaces `predictVowel`.
 
   Comparisons are at a similar embedded byte budget. If (b) ≈ (d), ship (b):
   it needs no new inference code.
-- **Size and speed budget.** The WASM binary is 5.73 MB (1.58 MB gzipped).
+- **Size and speed budget.** The WASM binary is 5.73 MB (1.58 MB with `gzip -9`).
   Budget: at most +300 KB raw, and Bengali model-profile throughput at least
   half of today's.
 
 ## Data: a fresh held-out set comes first
 
 Bengali Dakshina dev has been used eight times and test reported several times,
-so neither can confirm a new component.
+so neither can confirm a new component. Both replacement sets below have to be
+built carefully, because Bengali partitions are assigned by hashing the native
+word. About 84% of Dakshina train types (19,384 of 25,000) are also Google
+lexicon types, and the shipped tree trains on Google train.
 
-- **Training:** Google lexicon train, plus Dakshina train for the tables. This
-  follows the existing partitions and contamination rules (RESEARCH §2).
-- **Model selection:** a new **validation slice carved from Dakshina train**
-  with a new seed (about 2,500 word types, variant spellings excluded as in
-  schema 2). It is frozen in its own manifest before any spike run, and nothing
-  trains on it. The rules were selected on full train, which affects baseline
-  and candidate alike; disclose it anyway.
-- **Final confirmation, run once:** the **Aksharantar `ben` unseen slice**
-  (6,036 types). It has never been used to select anything; it was reported
-  once on 2026-10-05. It uses a different convention, so only the paired
-  difference between baseline and candidate counts, not the absolute score.
+- **Validation slice (model selection).** About 2,500 types drawn with a new
+  seed from the union of Dakshina train and Google train, excluding variant
+  spellings as in schema 2. Before any spike run, the slice is removed from
+  **everything** and frozen in its own manifest:
+  - Google train for every tree or model, including a **retrained baseline
+    (a)**. The shipped tree has seen most slice words, so it is not a fair
+    baseline.
+  - Dakshina train for the tables.
+  - The lexicon. Validation uses the model profile without the lexicon.
+- **Disclosure.** The rules (T-0119, T-0128) and the T-0121 tree changes were
+  selected or tuned on full Dakshina train. Slice words may therefore flatter
+  the shared rules. This affects baseline and candidate alike, but it must be
+  disclosed.
+- **Final confirmation, run once.** The Aksharantar `ben` slice minus **every**
+  Dakshina and Google type, dev and test included. Today's "unseen" slice
+  (6,036 types) excludes only training types. It still contains all 2,500
+  Dakshina test words, 41 Dakshina dev words and 112 Google dev/test words.
+  Removing those leaves roughly 3.4K types; the preregistration fixes the
+  exact count. The 6,036-type slice was reported (never used for selection) on
+  2026-10-04 and 2026-10-05. Aksharantar uses a different convention, so only
+  the paired baseline-vs-candidate difference counts, not the absolute score.
 
 ## Spike, then decide
 
